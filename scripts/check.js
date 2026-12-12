@@ -13,7 +13,12 @@ check(header[0].trim() === 'Level' && header[1].trim() === '1', 'header must sta
 for (let r = 1; r < lines.length; r++) {
   const cells = lines[r].split(',');
   check(cells[0].trim() !== '', 'row ' + (r + 1) + ' missing level');
-  for (let c = 1; c < cells.length; c++) {
+  // Higher pay levels legitimately have fewer increment cells; their trailing
+  // cells are empty padding in the CSV. Empty cells are only allowed there.
+  let last = cells.length - 1;
+  while (last > 0 && cells[last].trim() === '') last--;
+  check(last >= 1, 'row ' + (r + 1) + ' has no pay cells');
+  for (let c = 1; c <= last; c++) {
     const v = Number(cells[c].trim());
     check(Number.isFinite(v) && v > 0, 'row ' + (r + 1) + ' cell ' + (c + 1) + ' is not a positive number: ' + cells[c]);
   }

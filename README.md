@@ -89,7 +89,7 @@ npm run check
 | Script | What it does |
 |---|---|
 | `index.html` | Calculator UI + logic. Loads `pay_matrix_sikkim.csv` at runtime (PapaParse), collects promotion inputs, computes new basic pay and DNI. |
-| `scripts/check.js` (via `npm run check`) | Dependency-free contract check: CSV header is `Level,1,2,...`, every row has the same width, all cells after the first column are positive numbers, and `index.html` references `pay_matrix_sikkim.csv`. |
+| `scripts/check.js` (via `npm run check`) | Dependency-free contract check: CSV header is `Level,1,2,...`, every row has the same width, every populated cell after the first column is a positive number (higher levels pad missing increments with trailing empty cells), and `index.html` references `pay_matrix_sikkim.csv`. |
 
 ## Git Commit Commands
 ```console

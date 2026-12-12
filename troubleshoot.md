@@ -13,6 +13,10 @@ Every problem hit while building/running payfixation, with cause and the fix tha
 - **Cause:** `.gitignore` content passed through a Markdown renderer that escaped `_`, `*` and `~`.
 - **Fix:** Replaced with a clean, unescaped pattern list (`.DS_Store`, `node_modules/`, `.env`, `*.log`, caches, editor/OS junk).
 
+### 1.3 Higher pay levels have trailing empty CSV cells (by design)
+- **Problem:** The first version of `scripts/check.js` failed with `FAIL row 16 cell 38 is not a positive number:` (empty cell) against the committed matrix.
+- **Cause:** Levels 15 and above have fewer increment cells than level 1; the CSV pads each row to the same width with trailing empty cells. That padding is intentional matrix shape, not corruption.
+- **Fix:** The check now requires every *populated* cell to be a positive number and allows empties only as a trailing suffix of a row; an empty cell before the last populated cell still fails.
 ## 2. 7. Publishing & repo
 ### 7.1 README claimed MIT but no LICENSE file existed
 - **Problem:** The README ended with 'MIT — Free to use...' yet the repo contained no `LICENSE`, so GitHub showed 'No license' and the claim was unenforceable/ambiguous.
